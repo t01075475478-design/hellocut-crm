@@ -1,0 +1,1508 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>헬로우컷 장지역점 · 마케팅·5분컷 매뉴얼</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F6;
+  --text: #111214;
+  --quiet: #646973;
+  --faint: #969CA6;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #0F8A4D;
+  --green-soft: rgba(15, 138, 77, .12);
+  --amber: #C76A00;
+  --amber-soft: rgba(199, 106, 0, .12);
+  --red: #C83232;
+  --red-soft: rgba(200, 50, 50, .11);
+  --blue: #2563EB;
+  --r-card: 20px;
+  --r-in: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgba(255, 255, 255, .07);
+    --text: #F4F5F7;
+    --quiet: #B0B5C0;
+    --faint: #777D8A;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #34D399;
+    --green-soft: rgba(52, 211, 153, .16);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251, 191, 36, .16);
+    --red: #F87171;
+    --red-soft: rgba(248, 113, 113, .16);
+    --blue: #60A5FA;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+body {
+  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+}
+.wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Header Card */
+.hero {
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: 20px;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.hero .sub {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--fill);
+  color: var(--text);
+  white-space: nowrap;
+}
+.badge.warn { background: var(--amber-soft); color: var(--amber); }
+.badge.good { background: var(--green-soft); color: var(--green); }
+.badge.hot { background: var(--red-soft); color: var(--red); }
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.kpi {
+  background: var(--fill);
+  border-radius: var(--r-in);
+  padding: 12px 8px;
+  min-width: 0;
+  text-align: center;
+}
+.kpi .val {
+  font-size: clamp(16px, 4.4vw, 20px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.kpi .val small {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+  margin-left: 2px;
+}
+.kpi .lbl {
+  font-size: 12px;
+  color: var(--quiet);
+  margin-top: 4px;
+}
+
+.prog-wrap {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.prog-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+}
+.prog-head span:last-child { color: var(--quiet); }
+.prog-track {
+  width: 100%;
+  height: 8px;
+  background: var(--fill);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--key);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 200ms ease-out;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+  min-width: 0;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  appearance: none;
+  border: none;
+  background: var(--card);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 16px;
+  height: 44px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: 1 0 auto;
+  transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+}
+.tab:active { transform: scale(.97); }
+.tab.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+/* Panels & Cards */
+.panel { display: none; flex-direction: column; gap: 14px; }
+.panel.active { display: flex; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: 18px 20px;
+}
+.card h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.card .desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+
+/* Alert Callout */
+.note {
+  background: var(--amber-soft);
+  color: var(--text);
+  border-radius: var(--r-in);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+.note strong { color: var(--amber); }
+
+/* Price Bars & Age Bars */
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  gap: 8px;
+}
+.bar-top .name { font-weight: 600; }
+.bar-top .name small { font-weight: 400; color: var(--quiet); margin-left: 4px; font-size: 12px; }
+.bar-top .price { font-weight: 700; white-space: nowrap; }
+.bar-track {
+  height: 8px;
+  background: var(--fill);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  background: var(--quiet);
+  border-radius: 999px;
+  opacity: .55;
+}
+.bar-fill.me { background: var(--green); opacity: 1; }
+.bar-fill.top { background: var(--key); opacity: .9; }
+
+.age-tip {
+  font-size: 12.5px;
+  color: var(--quiet);
+  margin-top: 2px;
+}
+
+/* Checklists */
+.chk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chk {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 10px;
+  margin: 0 -10px;
+  border-radius: var(--r-in);
+  min-height: 48px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 120ms ease-out, transform 120ms ease-out;
+}
+.chk:active { background: var(--fill); transform: scale(.99); }
+.chk input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  margin: 1px 0 0;
+  border-radius: 7px;
+  border: 1.5px solid var(--quiet);
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  transition: background 150ms ease-out, border-color 150ms ease-out;
+}
+.chk input:checked {
+  background: var(--key);
+  border-color: var(--key);
+}
+.chk input:checked::after {
+  content: "";
+  position: absolute;
+  left: 6.5px;
+  top: 2.5px;
+  width: 5.5px;
+  height: 10.5px;
+  border: solid var(--on-key);
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(42deg);
+}
+.chk-body {
+  flex: 1;
+  min-width: 0;
+}
+.chk-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.chk-sub {
+  font-size: 13px;
+  color: var(--quiet);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.chk input:checked + .chk-body .chk-title {
+  text-decoration: line-through;
+  color: var(--faint);
+}
+.chk input:checked + .chk-body .chk-sub {
+  color: var(--faint);
+}
+
+/* Copyable Script Blocks */
+.script-box {
+  background: var(--fill);
+  border-radius: var(--r-in);
+  padding: 14px;
+  margin-top: 10px;
+}
+.script-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.script-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+}
+.copy-btn {
+  appearance: none;
+  border: none;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 0 12px;
+  height: 32px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.copy-btn:active { transform: scale(.96); }
+.script-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  user-select: all;
+  color: var(--text);
+}
+.copy-hint {
+  font-size: 11.5px;
+  color: var(--faint);
+  margin-top: 6px;
+}
+
+/* Links & Buttons */
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-in);
+  margin-top: 12px;
+  width: 100%;
+  transition: transform 120ms ease-out;
+}
+.map-link:active { transform: scale(.98); }
+
+.reset-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn-ghost {
+  appearance: none;
+  border: none;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.btn-danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 680px) {
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.meta-row span:first-child { color: var(--quiet); white-space: nowrap; }
+.meta-row span:last-child { font-weight: 600; text-align: right; }
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.foot {
+  text-align: center;
+  font-size: 12px;
+  color: var(--faint);
+  padding: 6px 0 4px;
+}
+
+/* Customer Management */
+.voice-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.v-btn {
+  appearance: none;
+  border: none;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  height: 46px;
+  border-radius: var(--r-in);
+  cursor: pointer;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.v-btn.sub {
+  background: var(--fill);
+  color: var(--text);
+}
+.v-btn.listening {
+  background: var(--red);
+  color: #FFFFFF;
+}
+.v-btn:active { transform: scale(.97); }
+.v-status {
+  font-size: 12.5px;
+  color: var(--quiet);
+  margin: -4px 0 12px;
+  min-height: 18px;
+}
+.c-input {
+  appearance: none;
+  border: none;
+  width: 100%;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-in);
+  outline: none;
+}
+.c-input:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.c-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.c-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 8px;
+}
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  appearance: none;
+  border: none;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+.c-save {
+  appearance: none;
+  border: none;
+  background: var(--key);
+  color: var(--on-key);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  height: 46px;
+  border-radius: var(--r-in);
+  cursor: pointer;
+}
+.c-save:active { transform: scale(.98); }
+.c-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.c-item {
+  background: var(--fill);
+  border-radius: var(--r-in);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.c-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.c-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+.c-meta {
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.4;
+}
+.c-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.c-act {
+  appearance: none;
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.c-act.primary {
+  background: var(--key);
+  color: var(--on-key);
+}
+.c-act.danger {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.c-empty {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--quiet);
+  padding: 20px 10px;
+}
+.c-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.c-stat {
+  background: var(--fill);
+  border-radius: var(--r-in);
+  padding: 10px;
+  text-align: center;
+}
+.c-stat b { font-size: 18px; display: block; line-height: 1.2; }
+.c-stat span { font-size: 11.5px; color: var(--quiet); }
+
+/* Audio Card */
+.audio-card {
+  background: var(--fill);
+  border-radius: var(--r-in);
+  padding: 12px 14px;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.audio-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.audio-head span:last-child {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+audio.brief-audio {
+  width: 100%;
+  height: 40px;
+  border-radius: 10px;
+}
+.hero-big-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 14px;
+  border-radius: 14px;
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.hero-big-btn:active { transform: scale(0.98); background: #B91C1C; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>헬로우컷 장지역점</h1>
+        <p class="sub">송파구 충민로 81-1 1층 103호 · 장지역 1번 출구 도보 3분 · 컷 9,000원</p>
+      </div>
+      <span class="badge good">2026-11-09 개업</span>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="val">24,184<small>명</small></div>
+        <div class="lbl">배후 남성 인구</div>
+      </div>
+      <div class="kpi">
+        <div class="val">-25<small>%</small></div>
+        <div class="lbl">미용실 밀도(송파 대비)</div>
+      </div>
+      <div class="kpi">
+        <div class="val">9,000<small>원</small></div>
+        <div class="lbl">1층 로드숍 최강가</div>
+      </div>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-head">
+        <span>실행 체크 진행률</span>
+        <span id="progText">0 / 0 완료</span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-fill" id="progFill"></div>
+      </div>
+    </div>
+
+    <div class="audio-card">
+      <div class="audio-head">
+        <span>음성 브리핑 듣기 (핵심 요약)</span>
+        <span>약 1분 26초</span>
+      </div>
+      <audio class="brief-audio" controls preload="metadata" src="briefing.mp3"></audio>
+    </div>
+
+    <a class="hero-big-btn" href="./index.html">🎙 말로 고객 등록 (고객관리 열기)</a>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="cut5" role="tab">5분 컷 매뉴얼</button>
+    <button class="tab" data-tab="cust" role="tab">고객관리</button>
+    <button class="tab" data-tab="mkt" role="tab">공격 마케팅·카피</button>
+    <button class="tab" data-tab="area" role="tab">상권·연령 분석</button>
+    <button class="tab" data-tab="all" role="tab">전체 체크</button>
+  </nav>
+
+  <!-- TAB CUST: 초심플 고객관리 (말로 찾기·기록) -->
+  <section class="panel" id="panel-cust">
+    <div class="card">
+      <h2>고객관리</h2>
+      <p class="desc">크롬·사파리에서 열리는 전용 음성 고객관리 페이지에서 빨간 마이크 버튼으로 바로 등록하세요.</p>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+        <a style="display:flex;align-items:center;justify-content:center;text-decoration:none;height:58px;border-radius:14px;background:#DC2626;color:#FFFFFF;font-size:17px;font-weight:800;letter-spacing:-0.01em" href="./index.html">🎙 전용 음성 고객관리 열기</a>
+        <div class="v-status" style="text-align:center">고객 기록은 이 폰 안에 자체 저장돼요.</div>
+      </div>
+
+      <div class="c-stat-row">
+        <div class="c-stat"><b id="stTotal">0</b><span>전체 고객</span></div>
+        <div class="c-stat"><b id="stDue" style="color:var(--amber)">0</b><span>21일 지남</span></div>
+        <div class="c-stat"><b id="stToday" style="color:var(--green)">0</b><span>오늘 방문</span></div>
+      </div>
+
+      <div class="v-status" id="voiceStatus" style="margin-bottom:8px">아래는 이 폰에 저장된 백업 고객 목록이에요.</div>
+
+      <details style="margin-top:6px">
+        <summary style="font-size:13px;font-weight:700;color:var(--quiet);cursor:pointer;padding:8px 0">직접 입력으로 등록 · 찾기</summary>
+        <div style="margin:8px 0 12px">
+          <div class="voice-row" style="grid-template-columns:1fr;margin-bottom:8px">
+            <input class="c-input" id="quickLine" type="text" style="height:48px;font-size:15px" placeholder="한 줄 입력 (예: 김민수 01012345678 6mm)">
+          </div>
+          <div class="voice-row">
+            <button class="c-save" id="btnQuickSave" type="button" style="height:44px">자동 분류 &amp; 저장</button>
+            <button class="v-btn sub" id="btnQuickFind" type="button" style="height:44px">이 말로 찾기</button>
+          </div>
+        </div>
+        <div class="c-form">
+          <div class="c-form-row">
+            <input class="c-input" id="cName" type="text" placeholder="이름 (필수)">
+            <input class="c-input" id="cPhone" type="tel" placeholder="전화번호 (선택)">
+          </div>
+          <input class="c-input" id="cMemo" type="text" placeholder="스타일 메모 (예: 옆 6mm / 윗 다듬기)">
+          <div class="chip-row" id="svcChips">
+            <button type="button" class="chip active" data-svc="컷 9,000">컷 9,000</button>
+            <button type="button" class="chip" data-svc="다운펌">다운펌</button>
+            <button type="button" class="chip" data-svc="새치커버">새치커버</button>
+            <button type="button" class="chip" data-svc="두피케어">두피케어</button>
+          </div>
+          <button class="c-save" id="btnSaveCust" type="button">오늘 방문 고객으로 저장</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <h2>고객 찾기 & 21일 재방문 관리</h2>
+      <input class="c-input" id="cSearch" type="search" placeholder="이름, 전화번호 뒷자리, 미리수(6mm) 검색">
+      <div class="chip-row" style="margin-top:10px" id="custFilters">
+        <button type="button" class="chip active" data-filter="all">전체</button>
+        <button type="button" class="chip" data-filter="due">21일 지남</button>
+        <button type="button" class="chip" data-filter="today">오늘 방문</button>
+      </div>
+      <div class="c-list" id="custList"></div>
+      <div class="reset-row" style="margin-top:14px">
+        <a class="btn-ghost" id="btnExport" download="헬로우컷_고객목록.json" style="display:inline-flex;align-items:center;text-decoration:none">백업 저장</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: 5분 컷 매뉴얼 -->
+  <section class="panel active" id="panel-cut5">
+    <div class="card">
+      <h2>회전율 극대화 · 5분 컷 세팅</h2>
+      <p class="desc">9,000원 컷은 완벽주의가 적입니다. 동작 낭비를 없애는 것부터 체크하세요.</p>
+      <div class="chk-list" id="list-cut5-setup"></div>
+    </div>
+
+    <div class="card">
+      <h2>현장 멘트 · 그대로 쓰기</h2>
+      <p class="desc">말을 줄여야 시간이 남고 손님도 “빠르고 편하다”며 다시 옵니다.</p>
+
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-label">① 3초 상담 멘트 (앉자마자)</span>
+          <button class="copy-btn" data-copy="c-consult">복사</button>
+        </div>
+        <p class="script-text" id="c-consult">“어서 오세요! 옆머리 몇 mm로 밀어드릴까요? (3/6/9mm) 윗머리는 다듬기만 할까요, 조금 짧게 할까요?”
+→ 5초 안에 결정 끝내고 바로 클리퍼 가동</p>
+        <div class="copy-hint">선택지를 2~3개로 좁혀 물어야 상담이 길어지지 않습니다.</div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-label">② 마무리·셀프 샴푸 안내 멘트</span>
+          <button class="copy-btn" data-copy="c-finish">복사</button>
+        </div>
+        <p class="script-text" id="c-finish">“커트 다 됐습니다! 털 한 번 털어드렸고요, 저쪽 셀프 샴푸대에서 바로 감고 수건 쓰시면 됩니다. 안녕히 가세요!”</p>
+        <div class="copy-hint">거울 보며 다시 가위질(마무리 컷) 시작하면 5분→12분으로 늘어집니다.</div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-label">③ 업셀링 한 줄 (40·50대/직장인)</span>
+          <button class="copy-btn" data-copy="c-upsell">복사</button>
+        </div>
+        <p class="script-text" id="c-upsell">“옆머리 뜨시는 편인데 다음엔 다운펌(또는 새치커버) 15분만 같이 하시면 훨씬 깔끔하세요.”</p>
+        <div class="copy-hint">컷 5명 중 1명만 추가해도 객단가가 확 뜁니다.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2인 역할 분담 (원장님 + 따님)</h2>
+      <p class="desc">회전율과 수익을 동시에 챙기는 동선</p>
+      <div class="grid-2">
+        <div class="script-box" style="margin-top:0">
+          <div class="script-label" style="margin-bottom:6px">원장님 · 컷 전담</div>
+          <div style="font-size:13.5px;color:var(--quiet);line-height:1.55">
+            • 미리수 끼운 클리퍼로 5분 컷 집중<br>
+            • 계산·전화·대기 응대 안 하기<br>
+            • 마무리 컷·드라이 생략
+          </div>
+        </div>
+        <div class="script-box" style="margin-top:0">
+          <div class="script-label" style="margin-bottom:6px">따님 · 운영·매출 전담</div>
+          <div style="font-size:13.5px;color:var(--quiet);line-height:1.55">
+            • 접수·선결제(송파사랑/제로페이)·대기 안내<br>
+            • 자리 10초 털 흡입 청소·셀프 샴푸 안내<br>
+            • 리뷰/당근/카톡 21일 알림 + 다운펌·두피 추가
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 공격 마케팅·카피 -->
+  <section class="panel" id="panel-mkt">
+    <div class="card">
+      <h2>공격 마케팅 실행 체크 (예산 효율 순)</h2>
+      <p class="desc">광고비 1순위는 당근 + 네이버 플레이스, 재방문은 카톡 21일 알림입니다.</p>
+      <div class="chk-list" id="list-mkt"></div>
+    </div>
+
+    <div class="card">
+      <h2>바로 복사해 쓰는 광고·배너 카피</h2>
+      <p class="desc">복사 버튼을 눌러 당근·네이버·배너·카톡에 그대로 붙여 넣으세요.</p>
+
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-label">1순위 · 당근비즈니스 동네광고</span>
+          <button class="copy-btn" data-copy="c-daangn">복사</button>
+        </div>
+        <p class="script-text" id="c-daangn">[장지역 1번 출구 3분] 남성 5분 컷 9,000원!
+
+기다릴 필요 없이 빠르고 깔끔하게.
+지하·고층 아니고 1층이라 바로 들어오시면 됩니다.
+
+✔ 남성 컷 9,000원 (셀프 샴푸 완비)
+✔ 송파사랑상품권·서울사랑상품권·제로페이 OK
+✔ 평일 낮(2~5시) 대기 거의 없음
+
+📍 송파구 충민로 81-1, 1층 103호 (KT 옆)
+☎ 02-415-9847</p>
+      </div>
+
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-label">2순위 · 네이버 플레이스 키워드 & 소개</span>
+          <button class="copy-btn" data-copy="c-naver">복사</button>
+        </div>
+        <p class="script-text" id="c-naver">장지역 남자컷 9,000원 · 가든파이브 빠른 커트 · 문정동 남성전문미용실
+
+장지역 1번 출구 도보 3분, 1층 헬로우컷입니다.
+복잡한 상담 없이 5~10분 안에 깔끔한 남성 컷을 완성합니다.
+셀프 샴푸대 완비 / 송파사랑상품권·제로페이 가맹 / 두피케어·다운펌·새치커버 가능.
+※ 영수증 리뷰 작성 시 눈썹 정리 또는 다운펌 할인 혜택!</p>
+      </div>
+
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-label">3순위 · 카카오톡 21일 차 재방문 알림</span>
+          <button class="copy-btn" data-copy="c-kakao">복사</button>
+        </div>
+        <p class="script-text" id="c-kakao">안녕하세요, 헬로우컷 장지역점입니다.
+지난번 커트하신 지 딱 3주(21일) 지났네요!
+슬슬 옆머리 뜨고 뒷머리 답답하실 때죠?
+
+퇴근길 5분만 들르시면 깔끔하게 정리해 드릴게요.
+(평일 14~17시는 대기 없이 바로 가능합니다!)
+
+📍 장지역 1번 출구 도보 3분 (1층)
+☎ 02-415-9847</p>
+      </div>
+
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-label">4순위 · 1층 유리창 배너 카피</span>
+          <button class="copy-btn" data-copy="c-banner">복사</button>
+        </div>
+        <p class="script-text" id="c-banner">남성 컷 9,000원
+5분 빠른 컷 · 대기 최소
+셀프 샴푸 OK · 송파사랑/제로페이 가맹</p>
+        <div class="copy-hint">글자는 멀리서 1초 안에 읽히게 3줄 이내, 가장 큰 숫자는 9,000원</div>
+      </div>
+
+      <div class="script-box">
+        <div class="script-head">
+          <span class="script-label">가든파이브·법조단지 제휴 명함 문구</span>
+          <button class="copy-btn" data-copy="c-card">복사</button>
+        </div>
+        <p class="script-text" id="c-card">가든파이브·문정 직장인/상인 전용
+퇴근길 5분 컷 9,000원 (1층이라 바로!)
+▶ 첫 방문 이 명함 지참 시 눈썹 정리 무료
+▶ 10회 선불권 81,000원 (1회 무료 효과)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 상권·연령 분석 -->
+  <section class="panel" id="panel-area">
+    <div class="card">
+      <h2>매장 기본 정보 & 즉시 수정 포인트</h2>
+      <p class="desc">2026년 11월~12월 공개 자료 기준</p>
+      <div class="note">
+        <strong>영업시간 불일치 주의</strong><br>
+        네이버 지도는 <b>10:00~19:30</b>, 구글 지도는 <b>10:00~22:00</b>으로 다르게 노출 중입니다. 퇴근길 손님 헛걸음 방지를 위해 먼저 하나로 통일하세요.
+      </div>
+      <div class="meta-list">
+        <div class="meta-row"><span>주소</span><span>송파구 충민로 81-1 1층 103호</span></div>
+        <div class="meta-row"><span>교통</span><span>장지역 1번 출구 도보 3분 (KT 옆)</span></div>
+        <div class="meta-row"><span>전화</span><span>02-415-9847</span></div>
+        <div class="meta-row"><span>주차</span><span>무료 2대 (협소 · 도보/지하철 중심)</span></div>
+        <div class="meta-row"><span>결제</span><span>송파·서울사랑상품권 / 제로페이</span></div>
+        <div class="meta-row"><span>인허가일</span><span>2026-11-09 ((구)황헤어샵)</span></div>
+      </div>
+      <div class="chk-list" style="margin-top:12px" id="list-area-fix"></div>
+      <a class="map-link" href="https://maps.google.com/?cid=15972668556856046431&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener">구글 지도에서 위치 확인하기</a>
+    </div>
+
+    <div class="card">
+      <h2>주변 경쟁 샵 남성 컷 가격 비교</h2>
+      <p class="desc">1층 로드숍 + 9,000원 포지션은 주변에 대체재가 없습니다.</p>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">헬로우컷 장지역점<small>1층 로드숍</small></span><span class="price" style="color:var(--green)">9,000원</span></div>
+          <div class="bar-track"><div class="bar-fill me" style="width:24%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">엠미용실<small>파인타운8단지 · 셀프샴푸</small></span><span class="price">12,000원</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:32%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">나이스가이 가든파이브점<small>웍스동 B1</small></span><span class="price">3,000~23,000원</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:61%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">아이디헤어 문정점<small>파크하비오</small></span><span class="price">25,000원</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:66%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">고트바버크루<small>패션관 9층</small></span><span class="price">10,000~35,000원</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">업타운바버샵<small>문정 법조단지</small></span><span class="price">38,000원</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>연령별 남성 인구 & 방문주기 목표</h2>
+      <p class="desc">장지동 + 문정1동 남성 합계 24,184명 (2026년 11월 주민등록 기준)</p>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">30대<small>최다 · 직장인 핵심</small></span><span class="price">4,422명</span></div>
+          <div class="bar-track"><div class="bar-fill top" style="width:100%"></div></div>
+          <div class="age-tip">목표 3~4주 → 2.5주 · 퇴근길 5분 컷 + 다운펌/라인정리</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">40대<small>파인타운·가장</small></span><span class="price">3,670명</span></div>
+          <div class="bar-track"><div class="bar-fill top" style="width:83%"></div></div>
+          <div class="age-tip">목표 4주 → 3주 · 10회 선불권 + 새치/두피 빠른 패키지</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">50대<small>단골 전환율 최상</small></span><span class="price">3,493명</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:79%"></div></div>
+          <div class="age-tip">목표 4~5주 → 3주 · 새치커버·가족 동반 방문 연결</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">60대<small>평일 낮 핵심</small></span><span class="price">3,471명</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+          <div class="age-tip">목표 5주 → 3~4주 · 평일 14~17시 대기 0분 + 종이 도장쿠폰</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">70대+<small>고정 현금흐름</small></span><span class="price">2,823명</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:64%"></div></div>
+          <div class="age-tip">목표 5~6주 → 4주 · 송파사랑상품권 결제 안내</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">20대<small>가성비 민감층</small></span><span class="price">2,795명</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:63%"></div></div>
+          <div class="age-tip">목표 4주 → 3주 · 네이버 영수증 리뷰 + 눈썹정리</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="name">10대<small>하교·일요일 유동</small></span><span class="price">1,924명</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:44%"></div></div>
+          <div class="age-tip">목표 4~5주 → 3~4주 · 학생 할인 또는 친구 동반 이벤트</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 전체 체크 -->
+  <section class="panel" id="panel-all">
+    <div class="card">
+      <h2>한 번에 보는 전체 체크리스트</h2>
+      <p class="desc">체크한 내용은 이 페이지에 자동 저장됩니다.</p>
+      <div class="chk-list" id="list-all"></div>
+      <div class="reset-row">
+        <button class="btn-ghost" id="resetBtn">체크 초기화</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">헬로우컷 장지역점 실행 매뉴얼 · 공개자료 기준 2026-12-27 정리</div>
+</div>
+
+<script>
+const ITEMS = [
+  // area-fix
+  { id: "hc_hours", group: "area-fix", title: "네이버·구글 영업시간 통일하기", sub: "현재 네이버 10:00~19:30 / 구글 10:00~22:00 불일치" },
+  { id: "hc_map_info", group: "area-fix", title: "지도에 ‘1층 로드숍 · 셀프 샴푸 · 제로페이 OK’ 강조", sub: "주차 2대 협소 안내 + 장지역 1번 출구 사진 3장 등록" },
+
+  // cut5-setup
+  { id: "hc_clipper", group: "cut5-setup", title: "클리퍼 잭(가이드 콤) 미리수별로 끼워 준비", sub: "3mm·6mm·9mm·12mm 등 교체 없이 바로 집어 쓰기 (시간 0초)" },
+  { id: "hc_script", group: "cut5-setup", title: "3초 상담 멘트 고정 (긴 질문 금지)", sub: "옆머리 mm + 윗머리 길이만 선택지로 딱 확인" },
+  { id: "hc_nofinish", group: "cut5-setup", title: "마무리 컷·과한 스타일링 생략 규칙", sub: "재확인 가위질·드라이 생략 → 5~7분 안에 무조건 완료" },
+  { id: "hc_selfshampoo", group: "cut5-setup", title: "손님이 직접 머리 감고 가는 셀프 샴푸 동선", sub: "안내 표지판·수건 위치 한눈에 보이게 세팅" },
+  { id: "hc_prepay", group: "cut5-setup", title: "선결제·간편결제(제로페이·송파사랑)로 계산 단축", sub: "커트 끝나고 지갑 꺼내는 시간 제거" },
+  { id: "hc_clean", group: "cut5-setup", title: "컷 직후 10초 털 정리·흡입 루틴", sub: "의자 회전 공백 0분 유지 (따님 전담 추천)" },
+  { id: "hc_roles", group: "cut5-setup", title: "2인 역할 분담 확정 (원장님 컷 / 따님 운영·업셀링)", sub: "원장님이 전화·결제·청소하느라 멈추지 않게 분리" },
+
+  // mkt
+  { id: "hc_daangn", group: "mkt", title: "1순위 · 당근비즈니스 동네광고 시작", sub: "장지동·문정1동·위례 반경 1.5km 타겟 (30~60대 주민)" },
+  { id: "hc_naver_rev", group: "mkt", title: "2순위 · 네이버 플레이스 리뷰 100개 목표", sub: "영수증 리뷰 시 눈썹정리 또는 다운펌 5천원 할인" },
+  { id: "hc_kakao21", group: "mkt", title: "3순위 · 카카오톡 채널 21일 차 재방문 알림", sub: "방문 주기 4주 → 2.5~3주로 단축 (매출 +30~50% 핵심)" },
+  { id: "hc_banner", group: "mkt", title: "4순위 · 1층 유리창 배너 설치", sub: "‘9,000원 · 5분 빠른 컷 · 대기 최소 · 제로페이 OK’" },
+  { id: "hc_garden5", group: "mkt", title: "가든파이브(웍스동·라이프동) 쿠폰 명함 배포", sub: "퇴근길 직장인·상인 대상 첫 방문 눈썹정리 무료" },
+  { id: "hc_coupon10", group: "mkt", title: "10회 선불권(81,000원) & 실버 종이쿠폰 도입", sub: "40~50대 고정화 + 평일 14~17시 빈 의자 채우기" },
+  { id: "hc_upsell", group: "mkt", title: "객단가 업셀링 메뉴 세팅 (다운펌·새치·두피)", sub: "컷은 9천원 미끼, 5명 중 1명 추가 시술로 수익 방어" }
+];
+
+function isDone(id) {
+  return localStorage.getItem(id) === "1";
+}
+function setDone(id, val) {
+  if (val) localStorage.setItem(id, "1");
+  else localStorage.removeItem(id);
+}
+
+function makeChkEl(item) {
+  const label = document.createElement("label");
+  label.className = "chk";
+  label.innerHTML = `
+    <input type="checkbox" data-id="${item.id}" ${isDone(item.id) ? "checked" : ""}>
+    <div class="chk-body">
+      <div class="chk-title">${item.title}</div>
+      <div class="chk-sub">${item.sub}</div>
+    </div>
+  `;
+  const input = label.querySelector("input");
+  input.addEventListener("change", () => {
+    setDone(item.id, input.checked);
+    syncChecks(item.id, input.checked);
+    updateProgress();
+  });
+  return label;
+}
+
+function syncChecks(id, checked) {
+  document.querySelectorAll(`input[data-id="${id}"]`).forEach(el => {
+    el.checked = checked;
+  });
+}
+
+function renderLists() {
+  const groups = {
+    "area-fix": document.getElementById("list-area-fix"),
+    "cut5-setup": document.getElementById("list-cut5-setup"),
+    "mkt": document.getElementById("list-mkt")
+  };
+  Object.values(groups).forEach(el => el.innerHTML = "");
+  const allEl = document.getElementById("list-all");
+  allEl.innerHTML = "";
+
+  ITEMS.forEach(item => {
+    if (groups[item.group]) groups[item.group].appendChild(makeChkEl(item));
+    allEl.appendChild(makeChkEl(item));
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = ITEMS.length;
+  const done = ITEMS.filter(i => isDone(i.id)).length;
+  document.getElementById("progText").textContent = `${done} / ${total} 완료`;
+  document.getElementById("progFill").style.width = total ? `${Math.round(done / total * 100)}%` : "0%";
+}
+
+// Tabs (device-local sessionStorage)
+const tabs = document.querySelectorAll(".tab");
+const panels = document.querySelectorAll(".panel");
+function openTab(key) {
+  tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === key));
+  panels.forEach(p => p.classList.toggle("active", p.id === `panel-${key}`));
+  try { sessionStorage.setItem("hc_tab", key); } catch(e) {}
+}
+tabs.forEach(t => t.addEventListener("click", () => openTab(t.dataset.tab)));
+
+// Select button (long-press copy supported on mobile)
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.textContent = "선택";
+  btn.addEventListener("click", () => {
+    const target = document.getElementById(btn.dataset.copy);
+    if (!target) return;
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(target);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch(e) {}
+    const orig = btn.textContent;
+    btn.textContent = "길게 눌러 복사";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+});
+
+// Inline reset step
+const resetBtn = document.getElementById("resetBtn");
+let resetArmed = false;
+let resetTimer = null;
+resetBtn.addEventListener("click", () => {
+  if (!resetArmed) {
+    resetArmed = true;
+    resetBtn.textContent = "한 번 더 누르면 초기화";
+    resetBtn.classList.add("btn-danger");
+    resetTimer = setTimeout(() => {
+      resetArmed = false;
+      resetBtn.textContent = "체크 초기화";
+      resetBtn.classList.remove("btn-danger");
+    }, 3000);
+    return;
+  }
+  clearTimeout(resetTimer);
+  resetArmed = false;
+  ITEMS.forEach(i => setDone(i.id, false));
+  renderLists();
+  resetBtn.textContent = "체크 초기화";
+  resetBtn.classList.remove("btn-danger");
+});
+
+renderLists();
+
+// === Customer Management (per-customer localStorage key: hc_cust_<id>) ===
+const CUST_PREFIX = "hc_cust_";
+let custFilter = "all";
+let selectedSvc = "컷 9,000";
+
+function todayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+function daysBetween(dateStr) {
+  if (!dateStr) return 999;
+  const a = new Date(dateStr + "T00:00:00");
+  const b = new Date(todayStr() + "T00:00:00");
+  return Math.max(0, Math.floor((b - a) / 86400000));
+}
+function loadCustomers() {
+  const list = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(CUST_PREFIX)) {
+      try {
+        const obj = JSON.parse(localStorage.getItem(k));
+        if (obj && obj.id) list.push(obj);
+      } catch(e) {}
+    }
+  }
+  list.sort((a, b) => (b.lastVisit || "").localeCompare(a.lastVisit || "") || (b.updatedAt || 0) - (a.updatedAt || 0));
+  return list;
+}
+function saveCustomer(c) {
+  c.updatedAt = Date.now();
+  localStorage.setItem(CUST_PREFIX + c.id, JSON.stringify(c));
+}
+function deleteCustomer(id) {
+  localStorage.removeItem(CUST_PREFIX + id);
+}
+
+function renderCustomers() {
+  const all = loadCustomers();
+  const q = (document.getElementById("cSearch").value || "").trim().toLowerCase();
+  const today = todayStr();
+
+  const dueCount = all.filter(c => daysBetween(c.lastVisit) >= 21).length;
+  const todayCount = all.filter(c => c.lastVisit === today).length;
+  document.getElementById("stTotal").textContent = all.length;
+  document.getElementById("stDue").textContent = dueCount;
+  document.getElementById("stToday").textContent = todayCount;
+
+  const filtered = all.filter(c => {
+    if (custFilter === "due" && daysBetween(c.lastVisit) < 21) return false;
+    if (custFilter === "today" && c.lastVisit !== today) return false;
+    if (!q) return true;
+    const hay = `${c.name || ""} ${c.phone || ""} ${c.memo || ""} ${c.lastSvc || ""}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  const listEl = document.getElementById("custList");
+  listEl.innerHTML = "";
+  if (!filtered.length) {
+    const div = document.createElement("div");
+    div.className = "c-empty";
+    div.textContent = all.length ? "조건에 맞는 고객이 없습니다." : "아직 등록된 고객이 없습니다. 위에서 말로 기록하거나 직접 입력해 보세요.";
+    listEl.appendChild(div);
+  } else {
+    filtered.forEach(c => {
+      const days = daysBetween(c.lastVisit);
+      const item = document.createElement("div");
+      item.className = "c-item";
+
+      const top = document.createElement("div");
+      top.className = "c-top";
+      const nm = document.createElement("div");
+      nm.className = "c-name";
+      nm.textContent = c.name;
+      const bd = document.createElement("span");
+      bd.className = "badge " + (days >= 21 ? "warn" : days === 0 ? "good" : "");
+      bd.textContent = days === 0 ? "오늘 방문" : `${days}일 경과`;
+      top.appendChild(nm);
+      top.appendChild(bd);
+
+      const meta = document.createElement("div");
+      meta.className = "c-meta";
+      const parts = [];
+      if (c.phone) parts.push(c.phone);
+      parts.push(`방문 ${c.visits || 1}회`);
+      if (c.lastSvc) parts.push(c.lastSvc);
+      if (c.lastVisit) parts.push(`최근 ${c.lastVisit}`);
+      meta.textContent = parts.join(" · ") + (c.memo ? `\n${c.memo}` : "");
+      meta.style.whiteSpace = "pre-line";
+
+      const actions = document.createElement("div");
+      actions.className = "c-actions";
+
+      const btnVisit = document.createElement("button");
+      btnVisit.type = "button";
+      btnVisit.className = "c-act primary";
+      btnVisit.textContent = "오늘 방문 +1";
+      btnVisit.addEventListener("click", () => {
+        c.visits = (c.visits || 0) + 1;
+        c.lastVisit = todayStr();
+        saveCustomer(c);
+        renderCustomers();
+      });
+      actions.appendChild(btnVisit);
+
+      if (c.phone) {
+        const cleanPhone = c.phone.replace(/[^0-9]/g, "");
+        const telA = document.createElement("a");
+        telA.className = "c-act";
+        telA.href = `tel:${cleanPhone}`;
+        telA.textContent = "전화";
+        actions.appendChild(telA);
+
+        const smsBody = encodeURIComponent(
+          `[헬로우컷 장지역점] 안녕하세요 ${c.name}님! 지난 방문 후 ${days}일 지났네요. 퇴근길 5분 빠른 컷(9,000원) 편하게 들르세요! (평일 2~5시 대기 최소)`
+        );
+        const smsA = document.createElement("a");
+        smsA.className = "c-act";
+        smsA.href = `sms:${cleanPhone}?body=${smsBody}`;
+        smsA.textContent = "안부 문자";
+        actions.appendChild(smsA);
+      }
+
+      const btnDel = document.createElement("button");
+      btnDel.type = "button";
+      btnDel.className = "c-act";
+      btnDel.textContent = "삭제";
+      let armed = false;
+      let tmr = null;
+      btnDel.addEventListener("click", () => {
+        if (!armed) {
+          armed = true;
+          btnDel.textContent = "한 번 더";
+          btnDel.classList.add("danger");
+          tmr = setTimeout(() => {
+            armed = false;
+            btnDel.textContent = "삭제";
+            btnDel.classList.remove("danger");
+          }, 2600);
+          return;
+        }
+        clearTimeout(tmr);
+        deleteCustomer(c.id);
+        renderCustomers();
+      });
+      actions.appendChild(btnDel);
+
+      item.appendChild(top);
+      item.appendChild(meta);
+      item.appendChild(actions);
+      listEl.appendChild(item);
+    });
+  }
+
+  try {
+    const blob = new Blob([JSON.stringify(all, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    document.getElementById("btnExport").href = url;
+  } catch(e) {}
+}
+
+document.querySelectorAll("#svcChips .chip").forEach(ch => {
+  ch.addEventListener("click", () => {
+    selectedSvc = ch.dataset.svc;
+    document.querySelectorAll("#svcChips .chip").forEach(x => x.classList.toggle("active", x === ch));
+  });
+});
+
+document.querySelectorAll("#custFilters .chip").forEach(ch => {
+  ch.addEventListener("click", () => {
+    custFilter = ch.dataset.filter;
+    document.querySelectorAll("#custFilters .chip").forEach(x => x.classList.toggle("active", x === ch));
+    renderCustomers();
+  });
+});
+
+document.getElementById("cSearch").addEventListener("input", renderCustomers);
+
+document.getElementById("btnSaveCust").addEventListener("click", () => {
+  const name = (document.getElementById("cName").value || "").trim();
+  const phone = (document.getElementById("cPhone").value || "").trim();
+  const memo = (document.getElementById("cMemo").value || "").trim();
+  const st = document.getElementById("voiceStatus");
+  if (!name) {
+    st.textContent = "이름을 먼저 입력하거나 말로 기록해 주세요.";
+    document.getElementById("cName").focus();
+    return;
+  }
+  const existing = loadCustomers().find(c =>
+    c.name === name && (!phone || !c.phone || c.phone.replace(/[^0-9]/g, "") === phone.replace(/[^0-9]/g, ""))
+  );
+  if (existing) {
+    if (phone) existing.phone = phone;
+    if (memo) existing.memo = memo;
+    existing.lastSvc = selectedSvc;
+    existing.lastVisit = todayStr();
+    existing.visits = (existing.visits || 0) + 1;
+    saveCustomer(existing);
+    st.textContent = `${name}님 방문 횟수 업데이트 완료! (${existing.visits}회)`;
+  } else {
+    const id = "c" + Date.now() + Math.floor(Math.random() * 100);
+    saveCustomer({ id, name, phone, memo, lastSvc: selectedSvc, lastVisit: todayStr(), visits: 1 });
+    st.textContent = `${name}님 저장 완료!`;
+  }
+  document.getElementById("cName").value = "";
+  document.getElementById("cPhone").value = "";
+  document.getElementById("cMemo").value = "";
+  renderCustomers();
+});
+
+function parseVoiceCustomer(raw) {
+  let text = (raw || "").trim();
+  let phone = "";
+  const phoneMatch = text.replace(/\s+/g, "").match(/(01[016789]\d{7,8})/);
+  if (phoneMatch) {
+    const p = phoneMatch[1];
+    phone = p.length === 11 ? `${p.slice(0,3)}-${p.slice(3,7)}-${p.slice(7)}` : `${p.slice(0,3)}-${p.slice(3,6)}-${p.slice(6)}`;
+    text = text.replace(/01[016789][-\s]?\d{3,4}[-\s]?\d{4}/g, " ").trim();
+  }
+  const tokens = text.split(/\s+/).filter(Boolean);
+  const name = tokens.shift() || "";
+  const memo = tokens.join(" ");
+  return { name, phone, memo };
+}
+
+function saveOrUpdateCust(name, phone, memo, svc) {
+  const st = document.getElementById("voiceStatus");
+  const existing = loadCustomers().find(c =>
+    c.name === name && (!phone || !c.phone || c.phone.replace(/[^0-9]/g, "") === phone.replace(/[^0-9]/g, ""))
+  );
+  if (existing) {
+    if (phone) existing.phone = phone;
+    if (memo) existing.memo = memo;
+    existing.lastSvc = svc;
+    existing.lastVisit = todayStr();
+    existing.visits = (existing.visits || 0) + 1;
+    saveCustomer(existing);
+    st.textContent = `${name}님 방문 +1 업데이트 완료! (${existing.visits}회)`;
+  } else {
+    const id = "c" + Date.now() + Math.floor(Math.random() * 100);
+    saveCustomer({ id, name, phone, memo, lastSvc: svc, lastVisit: todayStr(), visits: 1 });
+    st.textContent = `${name}님 저장 완료! (${phone || "번호 없음"}${memo ? " · " + memo : ""})`;
+  }
+  renderCustomers();
+}
+
+document.getElementById("btnQuickSave").addEventListener("click", () => {
+  const raw = (document.getElementById("quickLine").value || "").trim();
+  const st = document.getElementById("voiceStatus");
+  if (!raw) {
+    st.textContent = "위 칸을 누르고 키보드 마이크로 한 줄 말씀하세요!";
+    document.getElementById("quickLine").focus();
+    return;
+  }
+  const parsed = parseVoiceCustomer(raw);
+  if (!parsed.name) {
+    st.textContent = "이름이 안 보입니다. 예: 김민수 6mm";
+    return;
+  }
+  saveOrUpdateCust(parsed.name, parsed.phone, parsed.memo, selectedSvc);
+  document.getElementById("quickLine").value = "";
+});
+
+document.getElementById("btnQuickFind").addEventListener("click", () => {
+  const raw = (document.getElementById("quickLine").value || "").trim();
+  const st = document.getElementById("voiceStatus");
+  document.getElementById("cSearch").value = raw;
+  custFilter = "all";
+  document.querySelectorAll("#custFilters .chip").forEach(x => x.classList.toggle("active", x.dataset.filter === "all"));
+  renderCustomers();
+  st.textContent = raw ? `“${raw}” 고객을 아래에서 찾았어요.` : "전체 고객을 보여드립니다.";
+});
+
+document.getElementById("quickLine").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("btnQuickSave").click();
+  }
+});
+
+renderCustomers();
+
+try {
+  const savedTab = sessionStorage.getItem("hc_tab");
+  if (savedTab && document.getElementById(`panel-${savedTab}`)) openTab(savedTab);
+} catch(e) {}
+</script>
+</body>
+</html>
