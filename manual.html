@@ -698,6 +698,18 @@ audio.brief-audio {
   transition: transform 0.1s ease, background 0.15s ease;
 }
 .hero-big-btn:active { transform: scale(0.98); background: #B91C1C; }
+.guide-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--quiet);
+  text-decoration: none;
+}
+.guide-link:hover, .guide-link:active { color: var(--text); text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -746,6 +758,7 @@ audio.brief-audio {
     </div>
 
     <a class="hero-big-btn" href="./index.html">🎙 말로 고객 등록 (고객관리 열기)</a>
+    <a class="guide-link" href="./guide.html">📖 사용설명서 책자 보기</a>
   </section>
 
   <!-- Tabs -->
