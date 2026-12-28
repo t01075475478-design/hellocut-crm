@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="헬로우컷 고객관리">
+<meta name="theme-color" content="#111214">
+<title>헬로우컷 고객관리 (초심플 음성판)</title>
+<style>
+:root {
+  --bg: #F4F6F9;
+  --card: #FFFFFF;
+  --fill: #EEF1F5;
+  --text: #111214;
+  --sub: #525866;
+  --red: #DC2626;
+  --red-dark: #B91C1C;
+  --green: #0F8A4D;
+  --green-soft: #E6F6EE;
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --blue: #2563EB;
+  --blue-soft: #EFF6FF;
+  --r: 20px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+body {
+  padding: 16px 14px 48px;
+}
+.wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 2px;
+}
+.header h1 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.header p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--sub);
+}
+.card {
+  background: var(--card);
+  border-radius: var(--r);
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+/* Big primary mic button */
+.mic-hero {
+  width: 100%;
+  min-height: 82px;
+  border: none;
+  border-radius: 18px;
+  background: var(--red);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.mic-hero:active { transform: scale(0.98); background: var(--red-dark); }
+.mic-hero.listening {
+  background: #111214;
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  50% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+}
+.hint {
+  margin: 10px 0 0;
+  font-size: 15px;
+  color: var(--sub);
+  text-align: center;
+}
+.status {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--fill);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.status.ok { background: var(--green-soft); color: var(--green); }
+.status.err { background: var(--amber-soft); color: var(--amber); }
+
+/* Quick fallback input */
+.quick-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.inp {
+  width: 100%;
+  height: 52px;
+  border: 1.5px solid #D5DAE3;
+  border-radius: 14px;
+  padding: 0 14px;
+  font-size: 17px;
+  font-family: inherit;
+  color: var(--text);
+  background: #FFFFFF;
+}
+.inp:focus { outline: none; border-color: var(--text); }
+.btn-save {
+  flex: 0 0 auto;
+  height: 52px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 14px;
+  background: var(--text);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.btn-save:active { transform: scale(0.97); }
+
+/* Stats */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.stat {
+  border: none;
+  border-radius: 16px;
+  background: var(--fill);
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  font-family: inherit;
+}
+.stat.active {
+  background: var(--text);
+  color: #FFFFFF;
+}
+.stat.active span { color: rgba(255,255,255,0.8); }
+.stat b {
+  display: block;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.stat span {
+  font-size: 14px;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+/* Search */
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.btn-mic-sm {
+  flex: 0 0 60px;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 22px;
+  cursor: pointer;
+}
+.btn-mic-sm.listening {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+/* Customer list */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+.empty {
+  text-align: center;
+  padding: 28px 12px;
+  font-size: 16px;
+  color: var(--sub);
+  background: var(--fill);
+  border-radius: 16px;
+}
+.item {
+  background: var(--fill);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.item.due {
+  background: var(--amber-soft);
+}
+.item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.item-name {
+  font-size: 21px;
+  font-weight: 800;
+}
+.badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--sub);
+  white-space: nowrap;
+}
+.badge.due { background: var(--amber); color: #FFFFFF; }
+.badge.today { background: var(--green); color: #FFFFFF; }
+.item-memo {
+  font-size: 16px;
+  color: var(--text);
+  font-weight: 600;
+}
+.item-meta {
+  font-size: 14px;
+  color: var(--sub);
+}
+.actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto;
+  gap: 6px;
+  margin-top: 4px;
+}
+.act {
+  height: 46px;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.act.visit { background: var(--green); color: #FFFFFF; }
+.act.call { background: #FFFFFF; color: var(--text); }
+.act.sms { background: #FFFFFF; color: var(--blue); }
+.act.del { background: transparent; color: var(--sub); padding: 0 10px; font-size: 14px; }
+.act.del.confirm { background: var(--red); color: #FFFFFF; }
+
+.backup-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.btn-ghost {
+  flex: 1;
+  height: 46px;
+  border: 1.5px solid #D5DAE3;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.guide-box {
+  font-size: 14px;
+  color: var(--sub);
+  background: var(--fill);
+  padding: 12px 14px;
+  border-radius: 14px;
+  line-height: 1.55;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <div>
+      <h1>헬로우컷 고객관리</h1>
+      <p>버튼 한 번 · 말로 바로 기록 (이 폰에 자체 저장)</p>
+    </div>
+  </header>
+
+  <section class="card">
+    <button class="mic-hero" id="btnMicSave" type="button">
+      <span>🎙</span><span id="micSaveLabel">눌러서 말로 고객 등록</span>
+    </button>
+    <p class="hint">예: <b>“김민수 010 1234 5678 옆 6밀리”</b></p>
+    <div class="status" id="statusBox">준비됐어요! 빨간 버튼을 누르고 말씀하세요.</div>
+
+    <div class="quick-row">
+      <input class="inp" id="quickInp" type="text" placeholder="직접/키보드 마이크로 한 줄 입력">
+      <button class="btn-save" id="btnQuickSave" type="button">저장</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="stats" id="filterBar">
+      <button class="stat active" data-f="all" type="button">
+        <b id="cntAll">0</b><span>전체</span>
+      </button>
+      <button class="stat" data-f="today" type="button">
+        <b id="cntToday" style="color:var(--green)">0</b><span>오늘 방문</span>
+      </button>
+      <button class="stat" data-f="due" type="button">
+        <b id="cntDue" style="color:var(--amber)">0</b><span>21일 지남</span>
+      </button>
+    </div>
+
+    <div class="search-row">
+      <input class="inp" id="searchInp" type="search" placeholder="이름 · 번호 뒷자리 · 6mm 검색">
+      <button class="btn-mic-sm" id="btnMicSearch" type="button" title="말로 고객 찾기">🎙</button>
+    </div>
+
+    <div class="list" id="custList"></div>
+  </section>
+
+  <section class="card">
+    <div class="guide-box">
+      <b>💡 마이크가 안 켜질 때</b><br>
+      · <b>크롬(삼성)</b> 또는 <b>사파리(아이폰)</b>로 열고, 처음 한 번 뜨는 ‘마이크 허용’을 눌러 주세요.<br>
+      · 파일로 열어 마이크가 막히면 위 <b>한 줄 입력 칸</b>을 누르고 <b>키보드 마이크(🎙)</b>로 말씀하신 뒤 ‘저장’을 누르시면 똑같이 자동 분류돼요!
+    </div>
+    <div class="backup-row">
+      <button class="btn-ghost" id="btnExport" type="button">백업 저장 (카톡 공유용)</button>
+      <label class="btn-ghost" style="margin:0">
+        백업 불러오기
+        <input id="inpImport" type="file" accept="application/json" hidden>
+      </label>
+    </div>
+  </section>
+</div>
+
+<script>
+const KEY = "hc_simple_customers_v1";
+let filter = "all";
+let pendingDelId = null;
+
+function todayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function daysSince(dateStr) {
+  if (!dateStr) return 0;
+  const a = new Date(todayStr() + "T00:00:00");
+  const b = new Date(dateStr + "T00:00:00");
+  return Math.max(0, Math.floor((a - b) / 86400000));
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function save(list) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(list));
+  } catch (e) {
+    setStatus("저장 공간이 부족해요. 백업 저장을 해주세요.", "err");
+  }
+}
+
+function setStatus(msg, cls) {
+  const box = document.getElementById("statusBox");
+  box.textContent = msg;
+  box.className = "status" + (cls ? " " + cls : "");
+}
+
+function parseLine(raw) {
+  let text = (raw || "").replace(/밀리미터|밀리/g, "mm").trim();
+  let phone = "";
+  const pm = text.match(/(01[016789])[\s\-]*(\d{3,4})[\s\-]*(\d{4})/);
+  if (pm) {
+    phone = `${pm[1]}-${pm[2]}-${pm[3]}`;
+    text = text.replace(pm[0], " ").trim();
+  }
+  const parts = text.split(/\s+/).filter(Boolean);
+  let name = "";
+  let memoParts = [];
+  if (parts.length > 0) {
+    name = parts[0].replace(/(님|고객님|고객)$/, "");
+    memoParts = parts.slice(1);
+  }
+  return { name, phone, memo: memoParts.join(" ").trim() };
+}
+
+function upsertCustomer(raw) {
+  const p = parseLine(raw);
+  if (!p.name) {
+    setStatus("이름을 같이 말씀해 주세요. 예: 김민수 6mm", "err");
+    return;
+  }
+  const list = load();
+  const today = todayStr();
+  let existing = list.find(c =>
+    (p.phone && c.phone && c.phone.replace(/\D/g, "") === p.phone.replace(/\D/g, "")) ||
+    (!p.phone && c.name === p.name)
+  );
+  if (existing) {
+    if (p.phone) existing.phone = p.phone;
+    if (p.memo) existing.memo = p.memo;
+    existing.visits = (existing.visits || 0) + 1;
+    existing.lastVisit = today;
+    save(list);
+    setStatus(`✅ ${existing.name}님 방문 ${existing.visits}회 기록 완료!`, "ok");
+  } else {
+    list.unshift({
+      id: "c" + Date.now() + Math.floor(Math.random() * 999),
+      name: p.name,
+      phone: p.phone,
+      memo: p.memo || "컷 9,000원",
+      visits: 1,
+      lastVisit: today
+    });
+    save(list);
+    setStatus(`✅ ${p.name}님 저장 완료! (${p.memo || "컷 9,000원"})`, "ok");
+  }
+  render();
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+
+function render() {
+  const list = load();
+  const today = todayStr();
+  const q = (document.getElementById("searchInp").value || "").trim().toLowerCase();
+
+  let todayCnt = 0;
+  let dueCnt = 0;
+  list.forEach(c => {
+    if (c.lastVisit === today) todayCnt++;
+    if (daysSince(c.lastVisit) >= 21) dueCnt++;
+  });
+
+  document.getElementById("cntAll").textContent = list.length;
+  document.getElementById("cntToday").textContent = todayCnt;
+  document.getElementById("cntDue").textContent = dueCnt;
+
+  const filtered = list.filter(c => {
+    if (filter === "today" && c.lastVisit !== today) return false;
+    if (filter === "due" && daysSince(c.lastVisit) < 21) return false;
+    if (!q) return true;
+    return [c.name, c.phone, c.memo].join(" ").toLowerCase().includes(q);
+  });
+
+  const el = document.getElementById("custList");
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty">${q ? "찾는 고객님이 없어요." : "아직 등록된 고객님이 없어요.<br>위 빨간 버튼을 눌러 첫 고객을 말씀해 보세요!"}</div>`;
+    return;
+  }
+
+  el.innerHTML = filtered.map(c => {
+    const d = daysSince(c.lastVisit);
+    const isDue = d >= 21;
+    const isToday = c.lastVisit === today;
+    const badge = isToday
+      ? `<span class="badge today">오늘 방문</span>`
+      : isDue
+        ? `<span class="badge due">${d}일 지남</span>`
+        : `<span class="badge">${d === 0 ? "오늘" : d + "일 전"}</span>`;
+
+    const phoneClean = (c.phone || "").replace(/\D/g, "");
+    const smsBody = encodeURIComponent(`${c.name}님 안녕하세요, 헬로우컷 장지역점입니다. 머리 다듬으실 때 되셔서 인사드립니다! 언제든 편하게 들러주세요.`);
+    const delCls = pendingDelId === c.id ? "act del confirm" : "act del";
+    const delTxt = pendingDelId === c.id ? "삭제?" : "삭제";
+
+    return `
+      <div class="item ${isDue ? "due" : ""}">
+        <div class="item-top">
+          <div class="item-name">${esc(c.name)}</div>
+          ${badge}
+        </div>
+        <div class="item-memo">${esc(c.memo || "메모 없음")}</div>
+        <div class="item-meta">${esc(c.phone || "번호 없음")} · 총 ${c.visits || 1}회 · 최근 ${esc(c.lastVisit)}</div>
+        <div class="actions">
+          <button class="act visit" data-act="visit" data-id="${c.id}" type="button">오늘 방문 +1</button>
+          ${phoneClean ? `<a class="act call" href="tel:${phoneClean}">전화</a>` : `<span class="act call" style="opacity:.4">전화</span>`}
+          ${phoneClean ? `<a class="act sms" href="sms:${phoneClean}?body=${smsBody}">안부문자</a>` : `<span class="act sms" style="opacity:.4">문자</span>`}
+          <button class="${delCls}" data-act="del" data-id="${c.id}" type="button">${delTxt}</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+document.getElementById("custList").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const act = btn.dataset.act;
+  const list = load();
+  if (act === "visit") {
+    const c = list.find(x => x.id === id);
+    if (!c) return;
+    c.visits = (c.visits || 0) + 1;
+    c.lastVisit = todayStr();
+    save(list);
+    pendingDelId = null;
+    setStatus(`✅ ${c.name}님 오늘 방문 추가! (${c.visits}회)`, "ok");
+    render();
+  } else if (act === "del") {
+    if (pendingDelId === id) {
+      save(list.filter(x => x.id !== id));
+      pendingDelId = null;
+      setStatus("삭제했어요.", "");
+    } else {
+      pendingDelId = id;
+      setStatus("한 번 더 '삭제?'를 누르면 지워져요.", "err");
+    }
+    render();
+  }
+});
+
+document.getElementById("filterBar").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-f]");
+  if (!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll("#filterBar .stat").forEach(x => x.classList.toggle("active", x.dataset.f === filter));
+  render();
+});
+
+document.getElementById("searchInp").addEventListener("input", render);
+
+document.getElementById("btnQuickSave").addEventListener("click", () => {
+  const inp = document.getElementById("quickInp");
+  const val = inp.value.trim();
+  if (!val) {
+    setStatus("입력 칸을 누르고 키보드 마이크로 말씀하세요!", "err");
+    inp.focus();
+    return;
+  }
+  upsertCustomer(val);
+  inp.value = "";
+});
+
+document.getElementById("quickInp").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    document.getElementById("btnQuickSave").click();
+  }
+});
+
+/* Voice Recognition (Web Speech API) */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let activeRec = null;
+
+function startVoice(mode) {
+  if (!SR) {
+    setStatus("이 화면은 직접 마이크를 지원하지 않아요. 아래 입력 칸에서 키보드 마이크(🎙)를 눌러 주세요!", "err");
+    document.getElementById("quickInp").focus();
+    return;
+  }
+  if (activeRec) {
+    try { activeRec.stop(); } catch (e) {}
+    activeRec = null;
+    return;
+  }
+  const rec = new SR();
+  activeRec = rec;
+  rec.lang = "ko-KR";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+
+  const btnSave = document.getElementById("btnMicSave");
+  const lblSave = document.getElementById("micSaveLabel");
+  const btnSearch = document.getElementById("btnMicSearch");
+
+  if (mode === "save") {
+    btnSave.classList.add("listening");
+    lblSave.textContent = "듣고 있어요... 말씀하세요";
+    setStatus("듣고 있어요! 예: 김민수 010 1234 5678 6밀리", "");
+  } else {
+    btnSearch.classList.add("listening");
+    setStatus("찾으실 고객님 이름이나 번호를 말씀하세요!", "");
+  }
+
+  rec.onresult = (ev) => {
+    const transcript = (ev.results[0][0].transcript || "").trim();
+    if (mode === "save") {
+      upsertCustomer(transcript);
+    } else {
+      document.getElementById("searchInp").value = transcript.replace(/(님|찾아줘|검색)$/, "").trim();
+      filter = "all";
+      document.querySelectorAll("#filterBar .stat").forEach(x => x.classList.toggle("active", x.dataset.f === "all"));
+      setStatus(`🔍 “${transcript}” 검색했어요.`, "ok");
+      render();
+    }
+  };
+
+  rec.onerror = (ev) => {
+    if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+      setStatus("마이크 허용이 꺼져 있어요! 아래 안내대로 허용하거나 키보드 마이크를 써 주세요.", "err");
+    } else {
+      setStatus("잘 안 들렸어요. 다시 한 번 눌러 말씀해 주세요.", "err");
+    }
+  };
+
+  rec.onend = () => {
+    activeRec = null;
+    btnSave.classList.remove("listening");
+    lblSave.textContent = "눌러서 말로 고객 등록";
+    btnSearch.classList.remove("listening");
+  };
+
+  try {
+    rec.start();
+  } catch (e) {
+    activeRec = null;
+    setStatus("마이크를 켜지 못했어요. 입력 칸의 키보드 마이크를 써 주세요.", "err");
+  }
+}
+
+document.getElementById("btnMicSave").addEventListener("click", () => startVoice("save"));
+document.getElementById("btnMicSearch").addEventListener("click", () => startVoice("search"));
+
+/* Backup export / import */
+document.getElementById("btnExport").addEventListener("click", () => {
+  const data = JSON.stringify(load(), null, 2);
+  const blob = new Blob([data], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `헬로우컷_고객백업_${todayStr()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus("백업 파일을 저장했어요!", "ok");
+});
+
+document.getElementById("inpImport").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const arr = JSON.parse(r.result);
+      if (!Array.isArray(arr)) throw new Error();
+      save(arr);
+      setStatus(`✅ 백업 불러오기 완료! (${arr.length}명)`, "ok");
+      render();
+    } catch (err) {
+      setStatus("올바른 백업 파일이 아니에요.", "err");
+    }
+  };
+  r.readAsText(f, "utf-8");
+  e.target.value = "";
+});
+
+render();
+</script>
+</body>
+</html>
